@@ -1,0 +1,31 @@
+[project]
+name = "deepfakeguard"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "bcrypt==4.3.0",
+    "deepface>=0.0.93",
+    "dlib>=19.24.0 ; (platform_machine != 'aarch64' and platform_machine != 'arm64') or sys_platform != 'darwin'",
+    "eventlet==0.39.1",
+    "face-recognition>=1.3.0 ; (platform_machine != 'aarch64' and platform_machine != 'arm64') or sys_platform != 'darwin'",
+    "flask==3.1.1",
+    "flask-login==0.6.3",
+    "flask-socketio==5.5.1",
+    "gunicorn==21.2.0",
+    "matplotlib>=3.8.0",
+    "mediapipe==0.10.14 ; sys_platform == 'darwin'",
+    "mediapipe>=0.10.9 ; sys_platform != 'darwin'",
+    "numpy==1.26.4",
+    "opencv-python==4.11.0.86",
+    "pillow==11.2.1",
+    "python-dotenv==1.1.0",
+    "python-engineio==4.12.1",
+    "python-socketio==5.13.0",
+    "requests==2.32.3",
+    "scipy==1.15.2",
+    "tensorflow>=2.19.0 ; sys_platform == 'darwin'",
+    "tensorflow-cpu>=2.19.0 ; sys_platform != 'darwin'",
+    "tf-keras>=2.19.0",
+]

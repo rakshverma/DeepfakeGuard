@@ -1,0 +1,45 @@
+# ====================================================================
+# Face-Detection-Based Authentication System — Dependencies
+# ====================================================================
+
+# Core Web Framework
+flask==3.1.1
+flask-socketio==5.5.1
+flask-login==0.6.3
+eventlet==0.39.1
+gunicorn==21.2.0
+python-engineio==4.12.1
+python-socketio==5.13.0
+
+# ML & Computer Vision
+opencv-python==4.11.0.86
+numpy==1.26.4
+scipy==1.15.2
+
+# Deep Learning (platform-aware)
+tensorflow>=2.19.0 ; sys_platform == 'darwin'
+tensorflow-cpu>=2.19.0 ; sys_platform != 'darwin'
+
+# Image Processing
+Pillow==11.2.1
+
+# Face Landmarks (keep macOS on solutions-compatible release)
+mediapipe==0.10.14 ; sys_platform == 'darwin'
+mediapipe>=0.10.9 ; sys_platform != 'darwin'
+
+# Optional: face_recognition (dlib) first, with platform guard for Darwin arm64
+face_recognition>=1.3.0 ; (platform_machine != 'aarch64' and platform_machine != 'arm64') or sys_platform != 'darwin'
+dlib>=19.24.0 ; (platform_machine != 'aarch64' and platform_machine != 'arm64') or sys_platform != 'darwin'
+
+# DeepFace fallback for borderline identity decisions
+deepface>=0.0.93
+
+# Security
+bcrypt==4.3.0
+
+# Visualization & Training
+matplotlib>=3.8.0
+
+# Utilities
+python-dotenv==1.1.0
+requests==2.32.3

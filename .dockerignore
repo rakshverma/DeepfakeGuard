@@ -1,0 +1,35 @@
+# ====================================================================
+# DeepfakeGuard — .dockerignore
+# ====================================================================
+
+.git
+.gitignore
+.dockerignore
+.venv
+venv
+__pycache__
+*.pyc
+
+# Data runtime (will be created at container startup)
+data/
+Dataset/
+
+# IDE / OS
+.idea
+.vscode
+.DS_Store
+Thumbs.db
+
+# Docs
+*.md
+!README.md
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.pdf
+
+# Test files
+test_*.jpg
+test_*.png
+test_*.py

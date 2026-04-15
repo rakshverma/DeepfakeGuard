@@ -1,0 +1,78 @@
+# ====================================================================
+# DeepfakeGuard — .gitignore
+# ====================================================================
+
+# ── Virtual Environments ───────────────────────────────────────────
+.venv/
+venv/
+env/
+.env
+
+# ── Python Artifacts ───────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# ── Data Directory (runtime artifacts — never commit) ──────────────
+data/*.db
+data/*.sqlite3
+data/*.pkl
+data/*.pickle
+data/*.npy
+data/*.npz
+data/encodings/
+data/reference_faces/
+data/logs/
+data/temp/
+data/gradcam_outputs/
+data/training_results/
+# Keep directory structure via .gitkeep
+!data/.gitkeep
+!data/**/.gitkeep
+
+# ── ML Models & Large Files ───────────────────────────────────────
+ml/models/
+*.dat
+*.caffemodel
+*.prototxt
+*.h5
+*.keras
+*.tflite
+*.onnx
+*.pb
+
+# ── Media / Uploads ───────────────────────────────────────────────
+*.webp
+*.mp4
+*.avi
+*.mov
+*.zip
+
+# ── OS Files ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── IDE / Editor ──────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ── Project Deliverables (docs, presentations) ────────────────────
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.tex
+*.pdf
+
+# ── Markdown (exclude all except README) ──────────────────────────
+*.md
+!README.md
+
+# ── Test images ───────────────────────────────────────────────────
+test_*.jpg
+test_*.png
