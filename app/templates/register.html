@@ -7,31 +7,27 @@
         <div class="auth-card" id="register-card">
             {% if capture_mode %}
             <div class="auth-header">
-                <div class="auth-kicker">Enrollment step 2</div>
-                <h2>Capture biometric profile</h2>
-                <p>Align your face and keep steady while we capture {{ config.REGISTRATION_MIN_FRAMES if config else 5 }} secure snapshots.</p>
+                <div class="auth-kicker">Step 2 // Face capture</div>
+                <h2>Biometric enrollment</h2>
+                <p>Hold still — capturing {{ config.REGISTRATION_MIN_FRAMES if config else 5 }} frames.</p>
             </div>
 
             <div class="camera-container" id="camera-container">
                 <video id="webcam-video" autoplay playsinline muted></video>
                 <canvas id="webcam-canvas" style="display:none;"></canvas>
-                <img id="processed-feed" class="processed-feed" alt="Processed feed">
-                <div class="camera-overlay" id="camera-overlay">
-                    <div class="face-guide"></div>
-                </div>
-                <div class="camera-status" id="camera-status">Initializing camera...</div>
+                <img id="processed-feed" class="processed-feed" alt="Feed">
+                <div class="camera-overlay" id="camera-overlay"><div class="face-guide"></div></div>
+                <div class="camera-status" id="camera-status">Init...</div>
             </div>
 
             <div class="capture-progress" id="capture-progress">
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
-                </div>
-                <span class="progress-text" id="progress-text">0 / 5 frames captured</span>
+                <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 0%"></div></div>
+                <span class="progress-text" id="progress-text">0 / 5 captured</span>
             </div>
 
             <div class="status-message" id="status-message">
                 <span class="status-icon">...</span>
-                <span class="status-text">Starting face capture...</span>
+                <span class="status-text">Starting capture...</span>
             </div>
 
             <input type="hidden" id="reg-username" value="{{ username }}">
@@ -39,9 +35,9 @@
 
             {% else %}
             <div class="auth-header">
-                <div class="auth-kicker">Enrollment step 1</div>
-                <h2>Create your secure profile</h2>
-                <p>Set account credentials first, then continue to live face enrollment.</p>
+                <div class="auth-kicker">Step 1 // Credentials</div>
+                <h2>Create profile</h2>
+                <p>Set credentials, then enroll your face.</p>
             </div>
 
             <form method="POST" action="{{ url_for('main.register') }}" class="auth-form" id="register-form">
@@ -49,69 +45,52 @@
                     <label for="username">Username</label>
                     <div class="input-wrapper">
                         <span class="input-icon">@</span>
-                        <input type="text" id="username" name="username" placeholder="Choose a username"
-                               required minlength="3" autocomplete="username">
+                        <input type="text" id="username" name="username" placeholder="username" required minlength="3" autocomplete="username">
                     </div>
                 </div>
-
                 <div class="form-group">
-                    <label for="email">Email Address</label>
+                    <label for="email">Email</label>
                     <div class="input-wrapper">
                         <span class="input-icon">#</span>
-                        <input type="email" id="email" name="email" placeholder="your@email.com"
-                               required autocomplete="email">
+                        <input type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email">
                     </div>
                 </div>
-
                 <div class="form-group">
                     <label for="password">Password</label>
                     <div class="input-wrapper">
-                        <span class="input-icon">•</span>
-                        <input type="password" id="password" name="password" placeholder="Min 6 characters"
-                               required minlength="6" autocomplete="new-password">
+                        <span class="input-icon">*</span>
+                        <input type="password" id="password" name="password" placeholder="min 6 chars" required minlength="6" autocomplete="new-password">
                     </div>
                 </div>
-
                 <button type="submit" class="btn btn-primary btn-full" id="btn-register">
-                    <span>Continue to Face Capture</span>
+                    <span>Continue → Face Capture</span>
                 </button>
             </form>
 
             <div class="auth-footer">
-                <p>Already enrolled? <a href="{{ url_for('main.login') }}">Sign in</a></p>
+                <p>Have an account? <a href="{{ url_for('main.login') }}">Login</a></p>
             </div>
             {% endif %}
         </div>
 
         <div class="auth-info-panel">
             <div class="info-content">
-                <h3>Enrollment pipeline</h3>
+                <h3>Enrollment</h3>
                 <div class="info-steps">
                     <div class="info-step">
                         <div class="info-step-num">1</div>
-                        <div>
-                            <h4>Create credentials</h4>
-                            <p>Set your account identity and password baseline.</p>
-                        </div>
+                        <div><h4>Credentials</h4><p>Set username + password.</p></div>
                     </div>
                     <div class="info-step">
                         <div class="info-step-num">2</div>
-                        <div>
-                            <h4>Capture sequence</h4>
-                            <p>Multiple clean face frames are extracted from live camera feed.</p>
-                        </div>
+                        <div><h4>Capture</h4><p>Multiple face frames extracted.</p></div>
                     </div>
                     <div class="info-step">
                         <div class="info-step-num">3</div>
-                        <div>
-                            <h4>Embedding creation</h4>
-                            <p>Face vectors are generated and saved as secure biometric signatures.</p>
-                        </div>
+                        <div><h4>Encode</h4><p>Face vectors stored as signatures.</p></div>
                     </div>
                 </div>
-                <div class="info-note">
-                    <p>Raw images are not used for login decisions. Encodings power identity matching.</p>
-                </div>
+                <div class="info-note"><p>Raw images aren't stored — only encodings.</p></div>
             </div>
         </div>
     </div>
@@ -121,11 +100,6 @@
 {% block scripts %}
 {% if capture_mode %}
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const username = document.getElementById('reg-username').value;
-        startRegistration(username);
-    });
-</script>
+<script>document.addEventListener('DOMContentLoaded', function() { startRegistration(document.getElementById('reg-username').value); });</script>
 {% endif %}
 {% endblock %}

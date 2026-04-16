@@ -7,53 +7,30 @@
         <div class="auth-card" id="login-card">
             {% if face_auth_mode %}
             <div class="auth-header">
-                <div class="auth-kicker">Stage 2 authentication</div>
-                <h2>Identity lock for {{ username }}</h2>
-                <p>Hold still, face the camera, and blink naturally while the security engine scores each module.</p>
+                <div class="auth-kicker">Stage 2 // Face lock</div>
+                <h2>Verify: {{ username }}</h2>
+                <p>Face the camera and blink naturally.</p>
             </div>
 
             <div class="camera-container" id="camera-container">
                 <video id="webcam-video" autoplay playsinline muted></video>
                 <canvas id="webcam-canvas" style="display:none;"></canvas>
-                <img id="processed-feed" class="processed-feed" alt="Processed feed">
-                <div class="camera-overlay" id="camera-overlay">
-                    <div class="face-guide"></div>
-                </div>
-                <div class="camera-status" id="camera-status">Initializing...</div>
+                <img id="processed-feed" class="processed-feed" alt="Feed">
+                <div class="camera-overlay" id="camera-overlay"><div class="face-guide"></div></div>
+                <div class="camera-status" id="camera-status">Init...</div>
             </div>
 
             <div class="auth-indicators" id="auth-indicators">
-                <div class="indicator" id="ind-face">
-                    <span class="ind-dot"></span>
-                    <span class="ind-label">Face Detection</span>
-                </div>
-                <div class="indicator" id="ind-recog">
-                    <span class="ind-dot"></span>
-                    <span class="ind-label">Recognition</span>
-                </div>
-                <div class="indicator" id="ind-live">
-                    <span class="ind-dot"></span>
-                    <span class="ind-label">Liveness</span>
-                </div>
-                <div class="indicator" id="ind-deepfake">
-                    <span class="ind-dot"></span>
-                    <span class="ind-label">Deepfake Check</span>
-                </div>
+                <div class="indicator" id="ind-face"><span class="ind-dot"></span><span class="ind-label">Detection</span></div>
+                <div class="indicator" id="ind-recog"><span class="ind-dot"></span><span class="ind-label">Recognition</span></div>
+                <div class="indicator" id="ind-live"><span class="ind-dot"></span><span class="ind-label">Liveness</span></div>
+                <div class="indicator" id="ind-deepfake"><span class="ind-dot"></span><span class="ind-label">Deepfake</span></div>
             </div>
 
             <div class="auth-metrics" id="auth-metrics">
-                <div class="auth-metric-row">
-                    <span>Identity confidence</span>
-                    <strong id="identity-confidence">—</strong>
-                </div>
-                <div class="auth-metric-row">
-                    <span>Distance / Threshold</span>
-                    <strong id="identity-distance">—</strong>
-                </div>
-                <div class="auth-metric-row">
-                    <span>Match stability</span>
-                    <strong id="identity-match-rate">—</strong>
-                </div>
+                <div class="auth-metric-row"><span>Identity</span><strong id="identity-confidence">—</strong></div>
+                <div class="auth-metric-row"><span>Distance</span><strong id="identity-distance">—</strong></div>
+                <div class="auth-metric-row"><span>Stability</span><strong id="identity-match-rate">—</strong></div>
             </div>
 
             <div class="alert-banner hidden" id="alert-banner">
@@ -63,16 +40,16 @@
 
             <div class="status-message" id="status-message">
                 <span class="status-icon">...</span>
-                <span class="status-text">Verifying identity...</span>
+                <span class="status-text">Verifying...</span>
             </div>
 
             <input type="hidden" id="auth-username" value="{{ username }}">
 
             {% else %}
             <div class="auth-header">
-                <div class="auth-kicker">Secure access portal</div>
+                <div class="auth-kicker">Secure access</div>
                 <h2>Welcome back</h2>
-                <p>Sign in to start biometric verification with anti-spoof and deepfake defense.</p>
+                <p>Sign in to begin biometric verification.</p>
             </div>
 
             <form method="POST" action="{{ url_for('main.login') }}" class="auth-form" id="login-form">
@@ -80,60 +57,45 @@
                     <label for="username">Username</label>
                     <div class="input-wrapper">
                         <span class="input-icon">@</span>
-                        <input type="text" id="username" name="username" placeholder="Your username"
-                               required autocomplete="username">
+                        <input type="text" id="username" name="username" placeholder="username" required autocomplete="username">
                     </div>
                 </div>
-
                 <div class="form-group">
                     <label for="password">Password</label>
                     <div class="input-wrapper">
-                        <span class="input-icon">•</span>
-                        <input type="password" id="password" name="password" placeholder="Your password"
-                               required autocomplete="current-password">
+                        <span class="input-icon">*</span>
+                        <input type="password" id="password" name="password" placeholder="password" required autocomplete="current-password">
                     </div>
                 </div>
-
                 <button type="submit" class="btn btn-primary btn-full" id="btn-login">
-                    <span>Continue to Face Verification</span>
+                    <span>Continue → Face Verify</span>
                 </button>
             </form>
 
             <div class="auth-footer">
-                <p>Need an account? <a href="{{ url_for('main.register') }}">Create one now</a></p>
+                <p>No account? <a href="{{ url_for('main.register') }}">Register</a></p>
             </div>
             {% endif %}
         </div>
 
         <div class="auth-info-panel">
             <div class="info-content">
-                <h3>Modern defensive login flow</h3>
+                <h3>Login Flow</h3>
                 <div class="info-steps">
                     <div class="info-step">
                         <div class="info-step-num">1</div>
-                        <div>
-                            <h4>Credential gate</h4>
-                            <p>Initial password check blocks invalid attempts before camera activation.</p>
-                        </div>
+                        <div><h4>Credentials</h4><p>Password check before camera.</p></div>
                     </div>
                     <div class="info-step">
                         <div class="info-step-num">2</div>
-                        <div>
-                            <h4>Identity signal</h4>
-                            <p>Live frame embeddings are matched with your stored profile vectors.</p>
-                        </div>
+                        <div><h4>Identity</h4><p>Live embeddings matched to profile.</p></div>
                     </div>
                     <div class="info-step">
                         <div class="info-step-num">3</div>
-                        <div>
-                            <h4>Anti-spoof intelligence</h4>
-                            <p>Liveness telemetry and deepfake analysis decide final access.</p>
-                        </div>
+                        <div><h4>Anti-spoof</h4><p>Liveness + deepfake analysis.</p></div>
                     </div>
                 </div>
-                <div class="info-note">
-                    <p>Typical completion time: 3 to 5 seconds, depending on frame quality.</p>
-                </div>
+                <div class="info-note"><p>~3-5 seconds to complete.</p></div>
             </div>
         </div>
     </div>
@@ -143,11 +105,6 @@
 {% block scripts %}
 {% if face_auth_mode %}
 <script src="{{ url_for('static', filename='js/main.js') }}"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        const username = document.getElementById('auth-username').value;
-        startAuthentication(username);
-    });
-</script>
+<script>document.addEventListener('DOMContentLoaded', function() { startAuthentication(document.getElementById('auth-username').value); });</script>
 {% endif %}
 {% endblock %}

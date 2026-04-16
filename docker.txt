@@ -1,0 +1,56 @@
+# ====================================================================
+# DeepfakeGuard — Hugging Face Spaces Dockerfile
+# Usage: Copy this content into the Dockerfile of your HF Space.
+#
+# HF Space README.md YAML header should be:
+#   ---
+#   title: DeepfakeGuard
+#   emoji: 🛡️
+#   colorFrom: indigo
+#   colorTo: gray
+#   sdk: docker
+#   app_port: 7860
+#   ---
+# ====================================================================
+
+FROM python:3.12-slim-bookworm
+COPY --from=docker.io/astral/uv:latest /uv /uvx /bin/
+
+# System dependencies required by OpenCV, dlib, mediapipe
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    libgl1 \
+    libglib2.0-0 \
+    cmake \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create non-root user (HF Spaces runs as user ID 1000)
+RUN useradd -m -u 1000 user
+USER user
+
+ENV HOME=/home/user \
+    PATH=/home/user/.local/bin:$PATH
+
+WORKDIR $HOME/app
+
+# Clone the repository
+RUN git clone https://github.com/rakshverma/DeepfakeGuard.git .
+
+# Install Python dependencies with uv
+RUN uv sync --frozen --no-dev
+
+# Ensure runtime data directories exist
+RUN mkdir -p data/encodings data/reference_faces data/logs \
+    data/gradcam_outputs data/training_results data/temp
+
+# Download ML models
+RUN uv run python scripts/download_models.py
+
+# HF Spaces expects port 7860
+ENV PORT=7860
+EXPOSE 7860
+
+# Start with gunicorn + eventlet
+CMD ["uv", "run", "gunicorn", "--worker-class", "eventlet", \
+     "-w", "1", "--bind", "0.0.0.0:7860", "run:app"]

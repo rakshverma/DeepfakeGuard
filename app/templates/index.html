@@ -1,42 +1,42 @@
 {% extends "base.html" %}
-{% block title %}DeepfakeGuard — Secure Anti-Deepfake Authentication{% endblock %}
+{% block title %}DeepfakeGuard — Anti-Deepfake Authentication{% endblock %}
 
 {% block content %}
 <section class="hero" id="hero-section">
     <div class="hero-content">
-        <div class="hero-badge">Adaptive anti-deepfake perimeter</div>
+        <div class="hero-badge">Anti-deepfake perimeter</div>
         <h1 class="hero-title">
             Biometric trust,
-            <span class="hero-gradient">rebuilt as a control surface.</span>
+            <span class="hero-gradient">rebuilt.</span>
             <span class="hero-sub-line">Live identity verification with visual intelligence.</span>
         </h1>
         <p class="hero-subtitle">
-            DeepfakeGuard blends biometric authentication, liveness checks, and mesoscopic forensics into one modern stack designed for high-risk access flows.
+            Face detection, liveness checks, and mesoscopic forensics in one real-time pipeline.
         </p>
         <div class="hero-stats">
             <div class="hero-stat">
                 <span class="stat-number">4</span>
-                <span class="stat-label">Verification Gates</span>
+                <span class="stat-label">Gates</span>
             </div>
             <div class="hero-stat">
                 <span class="stat-number">3</span>
-                <span class="stat-label">Deepfake Signals</span>
+                <span class="stat-label">Signals</span>
             </div>
             <div class="hero-stat">
                 <span class="stat-number">65ms</span>
-                <span class="stat-label">Avg Frame Loop</span>
+                <span class="stat-label">Latency</span>
             </div>
             <div class="hero-stat">
                 <span class="stat-number">96%</span>
-                <span class="stat-label">Detection Accuracy</span>
+                <span class="stat-label">Accuracy</span>
             </div>
         </div>
         <div class="hero-actions">
             <a href="{{ url_for('main.register') }}" class="btn btn-primary btn-lg" id="hero-register">
-                <span>Launch Secure Onboarding</span>
+                <span>Start Onboarding</span>
             </a>
             <a href="{{ url_for('main.login') }}" class="btn btn-glass btn-lg" id="hero-login">
-                <span>Enter Mission Console</span>
+                <span>Login</span>
             </a>
         </div>
     </div>
@@ -45,34 +45,33 @@
 <section class="features-section" id="features">
     <div class="section-container">
         <div class="section-header">
-            <span class="section-badge">Security Fabric</span>
-            <h2 class="section-title">Layered architecture for hostile environments</h2>
-            <p class="section-subtitle">Every session is scored in real time with independent modules and a deterministic decision engine.</p>
+            <span class="section-badge">Security Layers</span>
+            <h2 class="section-title">Four independent verification modules</h2>
         </div>
         <div class="features-grid">
             <div class="feature-card" id="feature-detection">
                 <div class="feature-icon">01</div>
-                <h3>Face detection</h3>
-                <p>OpenCV SSD tracking with confidence gating to guarantee stable target lock before identity checks start.</p>
-                <div class="feature-detail"><span>OpenCV DNN</span><span>fast CPU pipeline</span></div>
+                <h3>Face Detection</h3>
+                <p>OpenCV SSD with confidence gating for stable target lock.</p>
+                <div class="feature-detail"><span>OpenCV DNN</span><span>CPU</span></div>
             </div>
             <div class="feature-card" id="feature-recognition">
                 <div class="feature-icon">02</div>
-                <h3>Identity match</h3>
-                <p>dlib embeddings with thresholded matching keep user authentication strict while minimizing false accepts.</p>
-                <div class="feature-detail"><span>128D embeddings</span><span>distance scoring</span></div>
+                <h3>Identity Match</h3>
+                <p>128D embeddings with thresholded distance scoring.</p>
+                <div class="feature-detail"><span>dlib</span><span>L2 distance</span></div>
             </div>
             <div class="feature-card" id="feature-liveness">
                 <div class="feature-icon">03</div>
-                <h3>Liveness verification</h3>
-                <p>Eye aspect ratio and motion telemetry expose replay attempts and static spoofing attacks immediately.</p>
-                <div class="feature-detail"><span>EAR + motion</span><span>real-time response</span></div>
+                <h3>Liveness</h3>
+                <p>Eye aspect ratio and motion telemetry detect replays.</p>
+                <div class="feature-detail"><span>EAR</span><span>real-time</span></div>
             </div>
             <div class="feature-card feature-card-highlight" id="feature-deepfake">
                 <div class="feature-icon">04</div>
-                <h3>Deepfake intelligence</h3>
-                <p>Fusion of MesoNet, texture heuristics, and frequency spectra catches synthetic artifacts hidden to the eye.</p>
-                <div class="feature-detail"><span>MesoNet + CV</span><span>multi-signal fusion</span></div>
+                <h3>Deepfake Intel</h3>
+                <p>MesoNet CNN + texture + frequency analysis fusion.</p>
+                <div class="feature-detail"><span>MesoNet</span><span>3 signals</span></div>
             </div>
         </div>
     </div>
@@ -81,33 +80,33 @@
 <section class="pipeline-section" id="pipeline">
     <div class="section-container">
         <div class="section-header">
-            <span class="section-badge">Decision Graph</span>
-            <h2 class="section-title">One denial path. One trusted path.</h2>
+            <span class="section-badge">Pipeline</span>
+            <h2 class="section-title">Capture → Match → Prove → Classify → Access</h2>
         </div>
         <div class="pipeline-flow">
             <div class="pipeline-step">
                 <div class="step-number">1</div>
-                <div class="step-content"><h4>Capture</h4><p>Consistent face lock across live frames.</p></div>
+                <div class="step-content"><h4>Capture</h4><p>Face lock across frames</p></div>
             </div>
             <div class="pipeline-arrow">→</div>
             <div class="pipeline-step">
                 <div class="step-number">2</div>
-                <div class="step-content"><h4>Match</h4><p>Embedding distance under secure threshold.</p></div>
+                <div class="step-content"><h4>Match</h4><p>Embedding distance check</p></div>
             </div>
             <div class="pipeline-arrow">→</div>
             <div class="pipeline-step">
                 <div class="step-number">3</div>
-                <div class="step-content"><h4>Prove live</h4><p>Blinks and motion signatures verified.</p></div>
+                <div class="step-content"><h4>Prove</h4><p>Blinks + motion verified</p></div>
             </div>
             <div class="pipeline-arrow">→</div>
             <div class="pipeline-step">
                 <div class="step-number">4</div>
-                <div class="step-content"><h4>Classify</h4><p>Deepfake confidence must pass required floor.</p></div>
+                <div class="step-content"><h4>Classify</h4><p>Deepfake confidence floor</p></div>
             </div>
             <div class="pipeline-arrow">→</div>
             <div class="pipeline-step step-final">
                 <div class="step-number">OK</div>
-                <div class="step-content"><h4>Access</h4><p>Grant token after all modules agree.</p></div>
+                <div class="step-content"><h4>Access</h4><p>Token granted</p></div>
             </div>
         </div>
     </div>
@@ -117,7 +116,7 @@
     <div class="section-container">
         <div class="section-header">
             <span class="section-badge">Stack</span>
-            <h2 class="section-title">Built for practical deployment</h2>
+            <h2 class="section-title">Built for deployment</h2>
         </div>
         <div class="tech-grid">
             <div class="tech-item"><span class="tech-name">Flask + Socket.IO</span></div>
@@ -126,8 +125,8 @@
             <div class="tech-item"><span class="tech-name">MesoNet</span></div>
             <div class="tech-item"><span class="tech-name">MediaPipe</span></div>
             <div class="tech-item"><span class="tech-name">SQLite</span></div>
-            <div class="tech-item"><span class="tech-name">dlib encodings</span></div>
-            <div class="tech-item"><span class="tech-name">Decision fusion engine</span></div>
+            <div class="tech-item"><span class="tech-name">dlib</span></div>
+            <div class="tech-item"><span class="tech-name">Decision Engine</span></div>
         </div>
     </div>
 </section>

@@ -32,7 +32,8 @@ data/training_results/
 !data/**/.gitkeep
 
 # ── ML Models & Large Files ───────────────────────────────────────
-ml/models/
+ml/models/*
+!ml/models/.gitkeep
 *.dat
 *.caffemodel
 *.prototxt
